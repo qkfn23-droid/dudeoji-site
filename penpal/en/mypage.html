@@ -143,6 +143,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
     <div class="nav-links">
         <a href="mypage.html" class="active">My Page</a>
         <button onclick="history.back()" style="padding:8px 16px;border-radius:20px;border:1px solid #fecaca;background:#fff;color:#ef4444;font-size:13px;font-weight:600;cursor:pointer;font-family:'Noto Sans KR';">Exit</button>
+    
+        <select style="padding:5px 8px;border-radius:10px;border:1px solid #e0e0e0;font-size:11px;color:#666;background:#fff;cursor:pointer;outline:none;" onchange="if(this.value)location.href=this.value"><option value="../mypage.html">KR</option><option value="" selected>EN</option><option value="../jp/mypage.html">JP</option><option value="../de/mypage.html">DE</option><option value="../es/mypage.html">ES</option><option value="../fr/mypage.html">FR</option><option value="../pt/mypage.html">PT</option></select>
     </div>
 </nav>
 <script>

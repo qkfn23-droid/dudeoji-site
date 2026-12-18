@@ -174,11 +174,11 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
 .modal-create{flex:1;padding:10px;border:none;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#38bdf8);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR';}
 
 /* Chat */
-.chat-wrap{margin:8px 24px 0;}
+.chat-wrap{position:fixed;bottom:0;left:0;right:0;padding:8px 24px;background:#f0eeeb;z-index:50;box-shadow:0 -2px 8px rgba(0,0,0,0.06);}
 .chat-box{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
 .chat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
 .chat-label{font-size:11px;font-weight:700;color:#0ea5e9;}
-.chat-msgs{height:clamp(200px,25vh,400px);overflow-y:scroll;margin-bottom:6px;}
+.chat-msgs{height:clamp(120px,18vh,200px);overflow-y:scroll;margin-bottom:6px;}
 .chat-msgs::-webkit-scrollbar{width:6px;}
 .chat-msgs::-webkit-scrollbar-track{background:#f0f0f0;border-radius:3px;}
 .chat-msgs::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px;}
@@ -249,7 +249,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
 .moon-stars span:nth-child(4){bottom:6px;right:8%;animation-delay:1.8s;}
 @keyframes starTwinkle{0%,100%{opacity:0;transform:scale(0.5);}50%{opacity:0.7;transform:scale(1.3);}}
 
-.footer{text-align:center;padding:6px 20px 4px;font-size:11px;color:#888;font-weight:500;}
+.footer{text-align:center;padding:6px 20px 4px;font-size:11px;color:#888;font-weight:500;margin-bottom:180px;}
 
 /* Tablet */
 @media(max-width:900px){
@@ -308,6 +308,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
 .dark .aura-bar-wrap{background:#2a2a3a;}
 .dark .friend-box{background:#1e1e30;box-shadow:none;border:1px solid #2a2a3a;}
 .dark .f-name{color:#ccc;}
+.dark .chat-wrap{background:#0e0e1a;}
 .dark .chat-box{background:#1e1e30;box-shadow:none;border:1px solid #2a2a3a;}
 .dark .c-msg{color:#aaa;}
 .dark .chat-in{background:#12122a;border-color:#2a2a3a;color:#ccc;}
@@ -381,6 +382,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
         <a href="game-v2.html" class="active">Home</a>
         <a href="shop.html?from=world">Shop</a>
         <a href="mypage.html?from=world">My Page</a>
+        <select style="padding:5px 8px;border-radius:10px;border:1px solid #e0e0e0;font-size:11px;color:#666;background:#fff;cursor:pointer;outline:none;" onchange="if(this.value)location.href=this.value">
+            <option value="../game-v2.html">KR</option><option value="" selected>EN</option><option value="../jp/game-v2.html">JP</option><option value="../de/game-v2.html">DE</option><option value="../es/game-v2.html">ES</option><option value="../fr/game-v2.html">FR</option><option value="../pt/game-v2.html">PT</option>
+        </select>
         <button class="sound-btn" onclick="this.textContent=this.textContent==='🔊'?'🔇':'🔊'" title="BGM">🔇</button>
     </div>
 </nav>
@@ -472,27 +476,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
                 <div class="aura-item active" data-aura="shine"><div class="aura-emoji">✨</div><div class="aura-name">Glow</div></div>
                 <div class="aura-item locked" data-aura="dazzle"><div class="aura-emoji">💫</div><div class="aura-name">Dazzle</div></div>
                 <div class="aura-item locked" data-aura="transcend"><div class="aura-emoji">🌠</div><div class="aura-name">Transcend</div></div>
-            </div>
-        </div>
-
-        <!-- My Guild -->
-        <div class="guild-box">
-            <div class="guild-title">🪐 My Guild</div>
-            <div class="guild-card" onclick="location.href='guild-space.html'" style="cursor:pointer;">
-                <div class="guild-emblem">♌︎</div>
-                <div class="guild-info">
-                    <div class="guild-name">Stellar Lions</div>
-                    <div class="guild-members">👤 12/20 · Lv.4 Binary Star</div>
-                </div>
-            </div>
-            <div class="guild-stats">
-                <div class="guild-stat"><div class="gs-num">1,247</div><div class="gs-label">Activity</div></div>
-                <div class="guild-stat"><div class="gs-num">#3</div><div class="gs-label">Rank</div></div>
-                <div class="guild-stat"><div class="gs-num">89</div><div class="gs-label">Game</div></div>
-            </div>
-            <div class="guild-quest-mini">
-                <div class="guild-quest-text">📋 weekly: Game 18/24rounds</div>
-                <div class="aura-bar-wrap" style="height:6px;"><div class="aura-bar-fill" style="width:75%;"></div></div>
             </div>
         </div>
 
@@ -671,6 +654,19 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
         <!-- Guild Tab Content -->
         <div id="guildContent" style="display:none;">
             <div class="guild-content" style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="guild-section-title" style="margin-bottom:0;">🪐 My Guild</div>
+                    <a href="guild-browse.html" style="font-size:11px;color:#fff;background:#0ea5e9;text-decoration:none;font-weight:600;padding:5px 12px;border-radius:10px;">🔍 Find Guild</a>
+                </div>
+                <div class="guild-card" onclick="location.href='guild-space.html'" style="cursor:pointer;margin-top:8px;">
+                    <div class="guild-emblem">♌︎</div>
+                    <div class="guild-info">
+                        <div class="guild-name">Stellar Lions</div>
+                        <div class="guild-members">👤 12/20 · Lv.4</div>
+                    </div>
+                </div>
+            </div>
+            <div class="guild-content" style="margin-bottom:12px;">
                 <div class="guild-section-title">🏆 Popular Guild</div>
                 <div class="guild-lb">
                     <div class="guild-lb-row">
@@ -699,41 +695,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f0eeeb;color:#333;min-hei
                         <div class="guild-lb-info"><div class="guild-lb-name">Nebula Knights</div><div class="guild-lb-meta">👤 15 · Lv.3 · 🇫🇷 French</div></div>
                     </div>
                 </div>
-            </div>
-
-            <div class="guild-content" style="margin-bottom:12px;">
-                <div class="guild-section-title">🪐 Galaxy Feed — Popular Vocab Cards</div>
-                <div class="guild-feed">
-                    <div class="guild-feed-card">
-                        <div class="gf-word">I love you</div>
-                        <div class="gf-trans">Te quiero</div>
-                        <div class="gf-meta"><span class="gf-guild">♈ Star Breakers</span></div>
-                    </div>
-                    <div class="guild-feed-card">
-                        <div class="gf-word">おはよう</div>
-                        <div class="gf-trans">Good morning</div>
-                        <div class="gf-meta"><span class="gf-guild">♊ Luna Wolves</span></div>
-                    </div>
-                    <div class="guild-feed-card">
-                        <div class="gf-word">Wanderlust</div>
-                        <div class="gf-trans">Wanderlust</div>
-                        <div class="gf-meta"><span class="gf-guild">♓ Cosmic Riders</span></div>
-                    </div>
-                    <div class="guild-feed-card">
-                        <div class="gf-word">Saudade</div>
-                        <div class="gf-trans">Longing (Translate Firego)</div>
-                        <div class="gf-meta"><span class="gf-guild">♌ Stellar Lions</span></div>
-                    </div>
-                    <div class="guild-feed-card">
-                        <div class="gf-word">Dolce far niente</div>
-                        <div class="gf-trans">The sweetness of doing nothing</div>
-                        <div class="gf-meta"><span class="gf-guild">♎ Nebula Knights</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="text-align:center;padding:12px;">
-                <a href="guild-browse.html" class="create-btn" style="display:inline-block;text-decoration:none;padding:12px 28px;font-size:13px;">🪐 Guild exploreDo</a>
             </div>
         </div>
 
